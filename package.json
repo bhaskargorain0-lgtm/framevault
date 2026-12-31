@@ -1,0 +1,53 @@
+{
+  "name": "framevault",
+  "version": "1.0.0",
+  "description": "FrameVault — Minimalist local video gallery and built-in desktop video player for Windows",
+  "main": "main/main.js",
+  "author": "FrameVault",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build:win": "electron-builder --win --x64",
+    "build:portable": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.framevault.desktop",
+    "productName": "FrameVault",
+    "asar": true,
+    "files": [
+      "main/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "FrameVault"
+    },
+    "portable": {
+      "artifactName": "FrameVault-${version}-portable.exe"
+    }
+  }
+}
